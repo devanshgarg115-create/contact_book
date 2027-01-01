@@ -16,7 +16,7 @@ def save(contacts):
 contacts = load()
 
 while True:
-    print("\n1.Add 2.View 3.Search 4.Delete 5.Exit 6. Edit")
+    print("\n1.Add 2.View 3.Search 4.Delete 5.Exit 6.Edit")
     choice = input("Choose: ")
 
     if choice == "1":
@@ -48,7 +48,18 @@ while True:
             print("Not found.")
     elif choice == "5":
         break
-    elif choice == "6"
-    print("Edit")
+    elif choice == "6":
+        name = input("Name: ").strip()
+        if name in contacts:
+            phone = input("New phone: ").strip()
+            if phone:
+                contacts[name] = phone
+                save(contacts)
+                print("Updated.")
+            else:
+                print("Phone is required.")
+        else:
+            print("Not found.")
     else:
         print("Invalid choice.")
+        
